@@ -98,25 +98,25 @@ struct ContentView: View {
     private var presetCard: some View {
         VStack(alignment: .leading, spacing: 13) {
             Label("PRÉRÉGLAGES", systemImage: "slider.horizontal.3").font(.caption.bold()).tracking(1.2).foregroundStyle(.cyan)
-            ForEach(presets, id: \.0) { preset in
+            ForEach(presets) { preset in
                 Button {
-                    selectedPreset = preset.0
+                    selectedPreset = preset.name
                     interval = preset.1
                 } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(preset.0).font(.body.semibold())
+                            Text(preset.name).font(.body.semibold())
                             Text(preset.2).font(.caption).foregroundStyle(.white.opacity(0.55))
                         }
                         Spacer()
-                        if selectedPreset == preset.0 {
+                        if selectedPreset == preset.name {
                             Image(systemName: "checkmark.circle.fill").foregroundStyle(.cyan)
                         } else {
                             Image(systemName: "circle").foregroundStyle(.white.opacity(0.25))
                         }
                     }
                     .padding(13)
-                    .background(selectedPreset == preset.0 ? .purple.opacity(0.22) : .white.opacity(0.045), in: RoundedRectangle(cornerRadius: 14))
+                    .background(selectedPreset == preset.name ? .purple.opacity(0.22) : .white.opacity(0.045), in: RoundedRectangle(cornerRadius: 14))
                 }
                 .buttonStyle(.plain)
             }
