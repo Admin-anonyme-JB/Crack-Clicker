@@ -1,0 +1,22 @@
+name: CrackClicker
+options:
+  bundleIdPrefix: com.crackclicker
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    PRODUCT_BUNDLE_IDENTIFIER: com.crackclicker.ios
+    INFOPLIST_KEY_CFBundleDisplayName: Crack Clicker
+    INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  CrackClicker:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
