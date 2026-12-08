@@ -114,9 +114,14 @@ class MainActivity : Activity() {
     }
 
     private fun matchWrap() = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-    private fun View.withMargins(l: Int, t: Int, r: Int, b: Int): View {
-        layoutParams = (layoutParams ?: matchWrap()).also { it.width = ViewGroup.LayoutParams.MATCH_PARENT }
-        (layoutParams as? ViewGroup.MarginLayoutParams)?.setMargins(l, t, r, b)
+    private fun LinearLayout.LayoutParams.withMargins(l: Int, t: Int, r: Int, b: Int): LinearLayout.LayoutParams {
+        setMargins(l, t, r, b)
+        return this
+    }
+    private fun <T : View> T.withMargins(l: Int, t: Int, r: Int, b: Int): T {
+        val params = (layoutParams as? LinearLayout.LayoutParams) ?: matchWrap()
+        params.setMargins(l, t, r, b)
+        layoutParams = params
         return this
     }
 }
