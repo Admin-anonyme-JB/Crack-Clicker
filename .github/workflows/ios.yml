@@ -1,0 +1,30 @@
+name: Build Crack Clicker iOS Companion
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+      - name: Build iOS Simulator app
+        run: xcodebuild -project ios/CrackClicker.xcodeproj -scheme CrackClicker -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package simulator app
+        run: |
+          cd build/Build/Products/Debug-iphonesimulator
+          zip -r Crack-Clicker-iOS-Simulator.zip CrackClicker.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Crack-Clicker-iOS-Simulator
+          path: build/Build/Products/Debug-iphonesimulator/Crack-Clicker-iOS-Simulator.zip
