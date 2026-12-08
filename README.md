@@ -1,23 +1,29 @@
 # Crack Clicker
 
-Application Android simple d’automatisation de clics.
+Crack Clicker contient deux projets distincts :
 
-## Fonctions
-- Clic répétitif à des coordonnées X/Y définies par l’utilisateur.
-- Intervalle réglable (minimum 100 ms).
+- **Android** : application d’automatisation locale avec service d’accessibilité Android.
+- **iOS** : application compagnon native SwiftUI pour régler des préférences et consulter un guide des fonctions d’accessibilité d’iPhone.
+
+## Version Android
+- Panneau flottant et commandes manuelles.
+- Sélection du point par toucher.
+- Intervalle réglable.
 - Démarrage et arrêt explicites.
 - Service Android Accessibility activé manuellement.
-- Compilation APK via GitHub Actions.
 
-## Installation et utilisation
-1. Ouvre l’application sur Android.
-2. Appuie sur **ACTIVER LE SERVICE D’ACCESSIBILITÉ**.
-3. Dans les paramètres Android, active **Crack Clicker**.
-4. Reviens dans l’application.
-5. Renseigne les coordonnées X/Y et l’intervalle.
-6. Appuie sur **DÉMARRER** puis sur **ARRÊTER** pour terminer.
+La permission d’accessibilité est puissante : active-la uniquement si tu comprends ce qu’elle autorise. Utilise l’automatisation uniquement dans les applications où elle est autorisée.
 
-L’autorisation d’accessibilité est puissante : elle permet à l’application d’effectuer les gestes à l’écran. N’active le service que si tu comprends et acceptes cette fonction. Utilise l’automatisation uniquement dans les applications où elle est autorisée.
+## Version iOS
+Le projet iOS se trouve dans `ios/`. Il propose une interface native sombre/violette, des réglages d’intervalle indicatifs, des préréglages et un guide AssistiveTouch / Contrôle de sélection.
 
-## Build
-GitHub Actions compile un APK debug à chaque push sur `main` ou à la demande. Le fichier apparaît dans les artefacts du workflow.
+**Limite importante :** iOS ne permet pas à une application ordinaire de cliquer automatiquement dans Roblox ou dans une autre application, ni d’afficher un panneau flottant système comme Android. La version iOS est donc un compagnon de réglages et d’aide, pas un auto-clicker inter-applications.
+
+### Compilation iOS
+Le workflow GitHub Actions `Build Crack Clicker iOS Companion` génère un projet Xcode avec XcodeGen et compile une application pour le simulateur iOS. L’artefact obtenu est destiné au simulateur ; ce n’est pas un fichier IPA installable sur iPhone.
+
+Pour installer une véritable application sur iPhone, il faut la signer avec un compte Apple Developer et passer par les outils Apple (Xcode/TestFlight).
+
+## GitHub Actions
+- Android : compilation APK debug à chaque push sur `main`.
+- iOS : compilation du compagnon iOS lorsque les fichiers `ios/**` changent ou à la demande depuis l’onglet Actions.
