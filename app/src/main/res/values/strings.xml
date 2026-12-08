@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Crack Clicker</string>
+    <string name="accessibility_description">Effectue des clics répétitifs uniquement lorsque tu démarres explicitement l’automatisation.</string>
+</resources>
