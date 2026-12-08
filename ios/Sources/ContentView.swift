@@ -97,32 +97,44 @@ struct ContentView: View {
 
     private var presetCard: some View {
         VStack(alignment: .leading, spacing: 13) {
-            Label("PRÉRÉGLAGES", systemImage: "slider.horizontal.3").font(.caption.bold()).tracking(1.2).foregroundStyle(.cyan)
-            ForEach(presets) { preset in
-                Button {
-                    selectedPreset = preset.name
-                    interval = preset.1
-                } label: {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(preset.name).font(.body.semibold())
-                            Text(preset.2).font(.caption).foregroundStyle(.white.opacity(0.55))
-                        }
-                        Spacer()
-                        if selectedPreset == preset.name {
-                            Image(systemName: "checkmark.circle.fill").foregroundStyle(.cyan)
-                        } else {
-                            Image(systemName: "circle").foregroundStyle(.white.opacity(0.25))
-                        }
-                    }
-                    .padding(13)
-                    .background(selectedPreset == preset.name ? .purple.opacity(0.22) : .white.opacity(0.045), in: RoundedRectangle(cornerRadius: 14))
-                }
-                .buttonStyle(.plain)
+            Label("PRÉRÉGLAGES", systemImage: "slider.horizontal.3")
+                .font(.caption.bold())
+                .tracking(1.2)
+                .foregroundStyle(.cyan)
+
+            ForEach(presets.indices, id: \.self) { index in
+                presetButton(at: index)
             }
         }
         .padding(18)
         .background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 22))
+    }
+
+    private func presetButton(at index: Int) -> some View {
+        let preset = presets[index]
+        let isSelected = selectedPreset == preset.0
+        return Button {
+            selectedPreset = preset.0
+            interval = preset.1
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(preset.0).font(.body.weight(.semibold))
+                    Text(preset.2)
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.55))
+                }
+                Spacer()
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(isSelected ? .cyan : .white.opacity(0.25))
+            }
+            .padding(13)
+            .background(
+                isSelected ? Color.purple.opacity(0.22) : Color.white.opacity(0.045),
+                in: RoundedRectangle(cornerRadius: 14)
+            )
+        }
+        .buttonStyle(.plain)
     }
 
     private var accessibilityCard: some View {
